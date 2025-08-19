@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stream Viewer</title>
+    <style>
+        html, body { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; background-color: #000; }
+        #container { display: flex; flex-direction: column; height: 100%; width: 100%; }
+        #video { flex: 1; }
+        #chat { flex: 1; }
+        iframe { width: 100%; height: 100%; border: 0; }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div id="video">
+            <iframe id="video-iframe" allowfullscreen></iframe>
+        </div>
+        <div id="chat">
+            <iframe id="chat-iframe"></iframe>
+        </div>
+    </div>
+
+    <script>
+        // Get the 'v' parameter from the URL (e.g., ?v=VIDEO_ID)
+        const params = new URLSearchParams(window.location.search);
+        const videoId = params.get('v');
+
+        if (videoId) {
+            const videoIframe = document.getElementById('video-iframe');
+            const chatIframe = document.getElementById('chat-iframe');
+            
+            // Set the src for the video and chat iframes
+            videoIframe.src = `https://www.youtube.com/live/usFEh72bOKU?si=P2nS-AXF6OGpYh0Y/$videoId`;
+            // Use the current page's domain for the embed_domain parameter
+            chatIframe.src = `youtu.be/$videoId?embed_domain=$embedDomain`;
+        }
+    </script>
+</body>
+</html>

@@ -1,43 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Stream Viewer</title>
     <style>
-        html, body { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; background-color: #000; }
-        #container { display: flex; flex-direction: column; height: 100%; width: 100%; }
-        #video { flex: 1; }
-        #chat { flex: 1; }
-        iframe { width: 100%; height: 100%; border: 0; }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        width: 100%;
+        overflow: hidden;
+        background-color: #000;
+        color: white;
+        font-family: sans-serif;
+      }
+      .component {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      h1 {
+        flex-shrink: 0;
+        font-size: 16px;
+        padding: 8px;
+        margin: 0;
+        background-color: #181818;
+      }
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
     <div id="container">
-        <div id="video">
-            <iframe id="video-iframe" allowfullscreen></iframe>
-        </div>
-        <div id="chat">
-            <iframe id="chat-iframe"></iframe>
-        </div>
+      <div class="component">
+        <h1>Video Player</h1>
+        <iframe id="video-iframe" allowfullscreen></iframe>
+      </div>
+      <div class="component">
+        <h1>Live Chat</h1>
+        <iframe id="chat-iframe"></iframe>
+      </div>
     </div>
 
     <script>
-        // Get the 'v' parameter from the URL (e.g., ?v=VIDEO_ID)
-        const params = new URLSearchParams(window.location.search);
-        const videoId = params.get('v');
+      const params = new URLSearchParams(window.location.search);
+      const videoId = params.get("v");
 
-        if (videoId) {
-            const videoIframe = document.getElementById('video-iframe');
-            const chatIframe = document.getElementById('chat-iframe');
-            
-            // CORRECT: Use https for the video iframe
-            videoIframe.src = `http**s**://www.youtube.com/embed/${videoId}`;
-            
-            // CORRECT: Use https for the chat iframe
-            const domain = window.location.hostname;
-            chatIframe.src = `http**s**://www.youtube.com/live_chat?v=${videoId}&embed_domain=${domain}`;
-        }
+      if (videoId) {
+        const videoIframe = document.getElementById("video-iframe");
+        const chatIframe = document.getElementById("chat-iframe");
+        const domain = window.location.hostname;
+
+        // --- THIS IS THE CORRECTED PART ---
+        // Using basic string concatenation (+) to build the URLs. This is foolproof.
+        videoIframe.src =
+          "https://www.youtube.com/live/usFEh72bOKU?si=P2nS-AXF6OGpYh0Y8" +
+          videoId;
+        chatIframe.src =
+          "https://www.youtube.com/live/usFEh72bOKU?si=P2nS-AXF6OGpYh0Y9" +
+          videoId +
+          "&embed_domain=" +
+          domain;
+      }
     </script>
-</body>
+  </body>
 </html>

@@ -31,10 +31,12 @@
             const videoIframe = document.getElementById('video-iframe');
             const chatIframe = document.getElementById('chat-iframe');
             
-            // Set the src for the video and chat iframes
-            videoIframe.src = `https://www.youtube.com/live/usFEh72bOKU?si=P2nS-AXF6OGpYh0Y/$videoId`;
-            // Use the current page's domain for the embed_domain parameter
-            chatIframe.src = `youtu.be/$videoId?embed_domain=$embedDomain`;
+            // CORRECT: Use https for the video iframe
+            videoIframe.src = `http**s**://www.youtube.com/embed/${videoId}`;
+            
+            // CORRECT: Use https for the chat iframe
+            const domain = window.location.hostname;
+            chatIframe.src = `http**s**://www.youtube.com/live_chat?v=${videoId}&embed_domain=${domain}`;
         }
     </script>
 </body>
